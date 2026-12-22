@@ -140,7 +140,7 @@ try {
         }
         try {
             if (-not $address) { throw 'Mailbox returned without a primary SMTP address.' }
-            $rules = @(Get-InboxRule -Mailbox $address -IncludeHidden -ResultSize Unlimited -ErrorAction Stop)
+            $rules = @(Get-InboxRule -Mailbox $address -IncludeHidden -ErrorAction Stop)
             $rulesChecked++
             foreach ($rule in $rules) {
                 if ($rule.ForwardTo -or $rule.RedirectTo -or $rule.ForwardAsAttachmentTo) {
